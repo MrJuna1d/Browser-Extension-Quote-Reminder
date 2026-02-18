@@ -3,6 +3,7 @@ import './App.css';
 
 interface Quote {
   id: string;
+  author?: string;
   text: string;
 }
 
@@ -32,6 +33,7 @@ const DEFAULT_SETTINGS: Settings = {
 
 function App() {
   const [quoteText, setQuoteText] = useState('');
+  const [authorText, setAuthorText] = useState('');
   const [settings, setSettings] = useState<Settings>(DEFAULT_SETTINGS);
   const [loading, setLoading] = useState(true);
 
@@ -56,6 +58,7 @@ function App() {
     const newQuote: Quote = {
       id: Date.now().toString(),
       text: quoteText.trim(),
+      author: authorText.trim() || undefined,
     };
     const newSettings = {
       ...settings,
@@ -63,6 +66,7 @@ function App() {
     };
     await saveSettings(newSettings);
     setQuoteText('');
+    setAuthorText('');
   };
 
   const deleteQuote = async (id: string) => {
@@ -154,6 +158,13 @@ function App() {
           placeholder="Enter your inspirational quote..."
           rows={3}
         />
+        <input
+          type="text"
+          value={authorText}
+          onChange={(e) => setAuthorText(e.target.value)}
+          placeholder="Author (optional)"
+          className="author-input"
+        />
         <button onClick={addQuote} disabled={!quoteText.trim()}>
           Add Quote
         </button>
@@ -168,7 +179,10 @@ function App() {
           <ul className="quote-list">
             {settings.quotes.map((quote) => (
               <li key={quote.id} className="quote-item">
-                <span className="quote-text">"{quote.text}"</span>
+                <div className="quote-content">
+                  <span className="quote-text">"{quote.text}"</span>
+                  {quote.author && <span className="quote-author">— {quote.author}</span>}
+                </div>
                 <button
                   className="delete-btn"
                   onClick={() => deleteQuote(quote.id)}

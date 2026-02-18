@@ -1,8 +1,9 @@
-const ALARM_NAME = 'quote-reminder';
+const ALARM_NAME = 'quote';
 
 interface Quote {
   id: string;
   text: string;
+  author?: string;
 }
 
 interface Settings {
@@ -60,7 +61,7 @@ async function showRandomQuote() {
     const notificationId = await browser.notifications.create({
       type: 'basic',
       iconUrl: browser.runtime.getURL('/icon/128.png'),
-      title: 'Quote Reminder',
+      title: quote.author || 'Quote',
       message: quote.text,
     });
     console.log('Notification created with ID:', notificationId, 'Quote:', quote.text);
